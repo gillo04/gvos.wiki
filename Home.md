@@ -3,7 +3,7 @@
 **gvos** is a simple operating system (_if you can even call it that_) created by me to get some fluency in **Assembly x86**. It doesn't do much right now, it's pretty much simple shell wich can execute some small programs.
 
 # How to run it?
-To run **gvos** you just need to flash the image on a flashdrive (_or anything that works for you_) with a program like [this](https://www.balena.io/etcher/), plug it in and chose it as the booting device.
+To run **gvos** you just need to flash the image on a flashdrive (_or anything that works for you_) with a program like [this](https://www.balena.io/etcher/), then plug it in and chose it as the booting device.
 
 # Commands
 
