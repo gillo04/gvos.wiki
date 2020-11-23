@@ -9,7 +9,8 @@ To run **gvos** you just need to flash the image on a flashdrive (_or anything t
 
 * `help`: this command will print out all the currently available commands and give a simple explenation.
 * `R <file_name>`: loads and runs the program _\<file_name\>_
+* `T`: prints to the screen the file system in the form of a table
 
 # Programs available
 * **tris**: simpe tic tac toe program (not finished yet!)
-* **calc**: simple calculator for operations between two numbers
+* **calc**: simple calculator for operations between two numbers (not finished yet!)
