@@ -14,3 +14,4 @@ To run **gvos** you just need to flash the image on a flashdrive (_or anything t
 # Programs available
 * **tris**: simpe tic tac toe program (not finished yet!)
 * **calc**: simple calculator for operations between two numbers (not finished yet!)
+* **edit**: a program for viewing files in ascii form or hex form. Not yet able to edit files.
