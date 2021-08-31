@@ -22,7 +22,7 @@ Another great improvement from the previous versions of GVOS, is that now GVOS 3
   * _0x00_: Load sectors into memory [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
   * #_0x01_: Save memory section on disk [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
   * _0x02_: Get file info from file name [ESI: pointer to file name] - (CH: cylinder, CL: sector, AL: number of sectors)
-* **0xa3**: Graphic interrupts            !NOT FINAL!
+* **0xa3**: Graphic interrupts **(NOT FINISHED)**
   * #_0x00_: Enter graphic mode
   * #_0x01_: Exit grapich mode
   * #_0x02_: Fill a rectangle
