@@ -10,5 +10,5 @@
 
 # Programs
 
-Right, the OS comes with only one program, but soon more will be added:
+Right now, the OS comes with only one program, but soon more will be added:
 * `edit`: a program that allows to view files either in ascii or hexadecimal form
