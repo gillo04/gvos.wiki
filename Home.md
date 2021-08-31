@@ -1,6 +1,6 @@
 # What is gvos?
 
-**GOVS 3** is a simple operating system written in assembly x86. It can load and run files from a file system, it has a series of usefull [system-defined interrupts](System defined interrupts) and a basic shell to interact with all. It runs or x86_64 processor, and needs at least 1MB of ram.
+**GOVS 3** is a simple operating system written in assembly x86. It can load and run files from a file system, it has a series of usefull [[system-defined interrupts|System defined interrupts]] and a basic shell to interact with all. It runs or x86_64 processor, and needs at least 1MB of ram.
 
 # Commands
 
