@@ -17,7 +17,7 @@ Another great improvement from the previous versions of GVOS, is that now GVOS 3
   * _0x04_: Convert 16 bit number to decimal string [BX: number, ESI: pointer to where to store the string] - ([ESI]: string)
   * _0x05_: Convert 32 bit number to decimal string [EBX: number, ESI: pointer to where to store the string] - ([ESI]: string)
   * _#0x06_: Convert hex string to 8 bit number [ESI: pointer to string] - (BL: number, AL: set to 1 if error occurred)
-  * _#0x07_: Convert 8 bit number to hex string [BL: number, ESI: pointer to where to store the string] - ([ESI]: string)
+  * _0x07_: Convert 8 bit number to hex string [BL: number, ESI: pointer to where to store the string] - ([ESI]: string)
 * **0xa2**: File system operations
   * _0x00_: Load sectors into memory [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
   * #_0x01_: Save memory section on disk [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
