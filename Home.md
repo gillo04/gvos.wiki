@@ -10,6 +10,7 @@
 
 # Programs
 
-Right now, the OS comes with two program, but soon more will be added:
+Right now, the OS comes with three programs, but soon more will be added:
 * `edit`: a program that allows to view files either in ascii or hexadecimal form
 * `3d`: a small 3d engine, it shows a demo spinning cube
+* `calc`: a program that evaluates simple expressions
