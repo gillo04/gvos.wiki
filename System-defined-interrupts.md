@@ -1,35 +1,21 @@
 # System defined interrupts
-Another great improvement from the previous versions of GVOS, is that now GVOS 3 offers a series of services to programs in the form of software interrupts. Below is shown a list of the interrupts supported by the system. The main list indicates the number of the interrupt, while the sub list says what value to set the **ah** register to obtain the function. Between square brakets **[...]** are indicated the arguments to the function, between round parenthesis **(...)** are indicated the returned values. If the **ah** value of a function is preceded by an hashtag, the interrupt has not yet been implemented. 
+Another great improvement from the previous versions of GVOS, is that now GVOS 3 offers a series of services to programs in the form of software interrupts. On the top of the file **interrupts.asm**, there is a table listing all the software interrupts implemented by GVOS. The main list indicates the number of the interrupt, while the sub list says what value to set the **ah** register to obtain the function. Between square brakets **[...]** are indicated the arguments to the function, between round parenthesis **(...)** are indicated the returned values. If the **ah** value of a function is preceded by an hashtag **#**, the interrupt has not yet been implemented. 
 
-* **0xa0**: I/O interrupts
-  * _0x00_: Print null terminated string [ESI: pointer to string, ES: data segment of string]
-  * _0x01_: Get key press (AH: pressed key scan code, AL: pressed key ascii value)
-  * _0x02_: Get input string [ESI: pointer to where to store the string, EDI: input length] - ([ESI]: inputted string)
-  * _0x03_: New line
-  * _0x04_: Backspace
-  * _0x05_: Clear screen
-  * _0x06_: Set cursor position [DH: row, DL: column]
-* **0xa1**: Number operations
-  * _0x00_: Convert decimal string to 8 bit number [ESI: pointer to null terminated string] - (BL: number, AL: set to 1 if error occurred)
-  * _0x01_: Convert decimal string to 16 bit number [ESI: pointer to null terminated string] - (BX: number, AL: set to 1 if error occurred)
-  * _0x02_: Convert decimal string to 32 bit number [ESI: pointer to null terminated string] - (EBX: number, AL: set to 1 if error occurred)
-  * _0x03_: Convert 8 bit number to decimal string [BL: number, ESI: pointer to where to store the string] - ([ESI]: string)
-  * _0x04_: Convert 16 bit number to decimal string [BX: number, ESI: pointer to where to store the string] - ([ESI]: string)
-  * _0x05_: Convert 32 bit number to decimal string [EBX: number, ESI: pointer to where to store the string] - ([ESI]: string)
-  * _#0x06_: Convert hex string to 8 bit number [ESI: pointer to string] - (BL: number, AL: set to 1 if error occurred)
-  * _0x07_: Convert 8 bit number to hex string [BL: number, ESI: pointer to where to store the string] - ([ESI]: string)
-* **0xa2**: File system operations
-  * _0x00_: Load sectors into memory [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
-  * #_0x01_: Save memory section on disk [ES:BX: destination, CH: cylinder, CL: starting sector, AL: number of sectors]
-  * _0x02_: Get file info from file name [ESI: pointer to file name] - (CH: cylinder, CL: sector, AL: number of sectors)
-* **0xa3**: Graphic interrupts **(NOT FINISHED)**
-  * #_0x00_: Enter graphic mode
-  * #_0x01_: Exit grapich mode
-  * #_0x02_: Fill a rectangle
-  * #_0x03_: Stroke a rectangle
-  * #_0x04_: Fill a circle
-  * #_0x05_: Stroke a circle
-  * #_0x06_: Draw text
+# Memory structures
+## Strings
+The type of string used by GVOS is called a _null terminated string_, meaning it ends with a null character (ascii: 0). Below is an example of how to define a string:<br>
+`db "This is a string", 0`
+
+## Vector images
+To define a vector image, you need to specify it's points and it's connections (how the points connect with each other). Each point and each connection takes up a word of memory. Below is an example of how to define a vector image:<br>
+`db 3    ; Number of points`<br>
+`db 2, 0 ; Point 0`<br>
+`db 0, 3 ; Point 1`<br>
+`db 4, 3 ; Point 2`<br>
+`db 3    ; Number of connections`<br>
+`db 0, 1 ; Connection 0`<br>
+`db 1, 2 ; Connection 1`<br>
+`db 2, 3 ; Connection 2`<br>
 
 # Examples
 Printing a null terminated string
