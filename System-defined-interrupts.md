@@ -83,3 +83,56 @@ Printing a null terminated string
     int 0xa0
     jmp $
     msg db "Hello world", 0
+
+***
+Draw the outline of a circle
+
+    ; Enter graphic mode
+    mov ah, 0x00
+    int 0xb0
+    
+    ; Draw the outline of the circle
+    mov ebx, (50 << 16) | 50    ; X and Y
+    mov cx, 15                  ; Radius
+    mov dx, 5                   ; Border size
+    mov al, 0x28                ; Color red
+    mov ah, 0x05
+    int 0xb0
+    
+    jmp $
+
+***
+Draw some text
+
+    ; Get info about the font from the file syste
+    mov esi, fontStr
+    mov ah, 0x02
+    int 0xa2
+    
+    ; Load the font at address 0x800
+    mov bx, PROGRAM_SEGMENT
+    mov es, bx
+    mov bx, 0x800
+    mov dl, 0
+    mov dh, ch
+    mov ch, 0
+    mov ah, 0x00
+    int 0xa2        
+    
+    ; Enter graphic mode
+    mov ah, 0x00
+    int 0xb0
+    
+    ; Draw text
+    mov ebx, (5 << 16) | 5      ; X and Y
+    mov esi, testStr            ; String to print
+    mov edi, 0x800              ; Font location
+    mov al, 0x0f                ; Color white
+    mov cx, 2                   ; Font unit size
+    mov dx, 11                  ; Letter spacing
+    mov ah, 0x08
+    int 0xb0
+    
+    jmp $
+    fontStr db "font", 0
+    testStr db "HELLO WORLD", 0
