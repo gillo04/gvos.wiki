@@ -81,6 +81,7 @@ Printing a null terminated string
     mov esi, msg
     mov ah, 0x00
     int 0xa0
+    
     jmp $
     msg db "Hello world", 0
 
@@ -104,7 +105,9 @@ Draw the outline of a circle
 ***
 Draw some text
 
-    ; Get info about the font from the file syste
+    %include "constants.asm"
+    
+    ; Get info about the font from the file system
     mov esi, fontStr
     mov ah, 0x02
     int 0xa2
