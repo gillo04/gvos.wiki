@@ -6,7 +6,7 @@ This interrupt deals with I/O functions
 
 |AH|Description|Arguments|Returns|
 |--|--|--|--|
-|0x00|Print null terminated string|**ESI**: pointer to string
+|0x00|Print [null terminated string](#strings)|**ESI**: pointer to string
 |0x01|Get key press||**AH**: pressed key scan code, **AL**: pressed key ascii value
 |0x02|Get input string|**ESI**: pointer to where to store the string, **EDI**: input length|**[ESI]**: inputted string
 |0x03|New line
@@ -48,11 +48,11 @@ This interrupt deals with the VGA graphic mode, and offers many graphic related 
 |0x03|Stroke a rectangle|**EBX**: y:x, **ECX**: h:w, **DX**: stroke width, **AL**: color
 |0x04|Fill a circle|**EBX**: y:x, **CX**: radius, **AL**: color
 |0x05|Stroke a circle|**EBX**: y:x, **CX**: radius, **DX**: stroke width, **AL**: color
-|0x06|Draw vector image|**EBX**: y:x, **ESI**: pointer to vector image definition, **CX**: unit size, **AL**: color
+|0x06|Draw [vector image](#vector-images)|**EBX**: y:x, **ESI**: pointer to vector image definition, **CX**: unit size, **AL**: color
 |0x07|Draw character|**EBX**: x:y, ESI: pointer to font, **DL**: char to draw, **CX**: font unit size, **AL**: color
 |0x08|Draw text|**EBX**: y:x, **ESI**: pointer to null rerminated string, **EDI**: pointer to font, **CX**: font unit size, **DX**: letter spacing, **AL**: color
 |0x09|Draw line|**EBX**: y0:x0, **ECX**: y1:x1, **AL**: color
-|_#0x0a_|_Render graphic definition_|_ESI: pointer to graphic definition_
+|0x0a|Render [graphic definition](#graphic-definition)|**ESI**: pointer to graphic definition
 
 # Memory structures
 ## Strings
@@ -74,6 +74,53 @@ To define a vector image, you need to specify it's points and it's connections (
 
 ## Positions and dimensions
 In the interrupt tables adbove, in the 0xb0 interrupt we can often see something like `EBX: y:x`, this should be interpreted as this: the upper 16 bits of EBX contain y, and the lower 16 bits of EBX contain x.
+
+## Graphic definition
+A graphic definition(GD) is a block of data that describes the arrangement of several graphic elements. To render the elements described within the GD, you must call **int 0xb0 ah 0x0a**, putting in **esi** a pointer to the beginning of the GD. Each element has a type, some attributes and a tail. The type describes what to draw, the attributes imply how to draw it (position, color, ...) and the tail specifies the relation between the element and what comes after it. In the following table, all possible types are described.
+
+**NOTE:** _[b] means byte, [w] means word, [str] means null terminated string, referring to the size of each attribute._
+
+|Type|Shape|Attributes|
+|--|--|--|
+|0|Rectangle|**[w]** X, **[w]** Y, **[w]** Width, **[w]** Height, **[b]** Color
+|1|Rectangle border|**[w]** X, **[w]** Y, **[w]** Width, **[w]** Height, **[w]** Stroke witdth, **[b]** Color
+|2|Rectangle with border|**[w]** X, **[w]** Y, **[w]** Width, **[w]** Height, **[w]** Stroke witdth, **[b]** Inner color, **[b]** Border color
+|3|Circle|**[w]** X, **[w]** Y, **[w]** Radius, **[b]** Color
+|4|Circle border|**[w]** X, **[w]** Y, **[w]** Radius, **[w]** Stroke witdth, **[b]** Color
+|5|Circle with border|**[w]** X, **[w]** Y, **[w]** Radius, **[w]** Stroke witdth, **[b]** Inner color, **[b]** Border color
+|6|Text|**[w]** X, **[w]** Y, **[w]** Font size, **[w]** Letter spacing, **[str]** String, **[w]** Font pointer, **[b]** Color
+|7|Vector image|**[w]** X, **[w]** Y, **[w]** Unit size, **[w]** Image pointer, **[b]** Color
+|8|Empty item|**[w]** X, **[w]** Y
+
+Here is a table showing all the tails and how they affect the relation of an element with the following one. (Being child of an element means to have a position relative to the one of the parent)
+
+|Tail|Effect|
+|--|--|
+|0|The element has no special relation with the following one
+|1|The following elements are children of this element
+|2|This element is the last child of the parent
+|0xff|This is the last element of the GD (The last element of every GD should have this tail)
+
+Here is an example of a correct GD:
+
+    db 0
+        dw 10, 20, 100, 100
+        db 0x0f
+        db 1
+    db 1
+        dw 0, 0, 20, 20
+        dw 5
+        db 0x28
+        db 0
+    db 3
+        dw 50, 40, 10
+        db 0x38
+        db 2
+    db 0
+        dw 0, 0, 5, 5
+        db 0x0f
+        db 0xff
+
 
 # Examples
 Printing a null terminated string
